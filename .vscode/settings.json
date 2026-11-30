@@ -1,0 +1,7 @@
+{
+    "python.analysis.stubPath": ".mpy_codesupport/boards/arduino-nano-esp32",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingModuleSource": "none"
+    }
+}
