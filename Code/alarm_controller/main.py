@@ -1,7 +1,7 @@
 # Alarm Controller
 
 from math import sqrt
-from time import sleep_ms, ticks_diff, ticks_ms
+from time import sleep_ms, ticks_add, ticks_diff, ticks_ms
 
 from micropython_utilities import ESPNowManager
 from modulino import ModulinoBuzzer, ModulinoColor, ModulinoMovement, ModulinoPixels
@@ -17,6 +17,9 @@ START = "GUARD:START"
 WINNER = "GUARD:WINNER:"
 RESTART = "GUARD:RESTART"
 ACK = "GUARD:ACK:"
+RELIABLE = "GUARD:MSG:"
+ACK_TIMEOUT_MS = 120
+MAX_ATTEMPTS = 5
 
 
 manager = ESPNowManager()
@@ -31,6 +34,10 @@ RED = ModulinoColor(255, 0, 0)
 GREEN = ModulinoColor(0, 255, 0)
 YELLOW = ModulinoColor(255, 255, 0)
 OFF = ModulinoColor(0, 0, 0)
+
+tx_sequence = 0
+received_message_ids = []
+pending_messages = []
 
 
 def set_status(color):
@@ -53,14 +60,74 @@ def format_mac(address):
     return text.lower()
 
 
-def send_reliable(message, repeats=3, delay_ms=30):
-    for _ in range(repeats):
-        manager.send_broadcast(message)
-        sleep_ms(delay_ms)
+def next_message_id():
+    global tx_sequence
+
+    tx_sequence += 1
+    return format_mac(mac) + "-" + str(tx_sequence)
 
 
-def send_ack(command):
-    send_reliable(ACK + format_mac(mac) + ":" + command)
+def send_ack(message_id):
+    manager.send_broadcast(ACK + message_id + ":" + format_mac(mac))
+
+
+def defer_message(message):
+    if isinstance(message, (bytes, bytearray)):
+        message = message.decode()
+
+    if message.startswith(RELIABLE):
+        parts = message[len(RELIABLE):].split(":", 1)
+        if len(parts) != 2:
+            return
+        message_id, message = parts
+        send_ack(message_id)
+        if message_id in received_message_ids:
+            return
+        received_message_ids.append(message_id)
+        if len(received_message_ids) > 16:
+            received_message_ids.pop(0)
+
+    pending_messages.append(message)
+
+
+def send_reliable(message):
+    if not guard_mac:
+        print("Guard-Controller ist nicht bekannt; Nachricht nicht gesendet:", message)
+        return False
+
+    message_id = next_message_id()
+    packet = RELIABLE + message_id + ":" + message
+
+    for _ in range(MAX_ATTEMPTS):
+        manager.send_broadcast(packet)
+        deadline = ticks_add(ticks_ms(), ACK_TIMEOUT_MS)
+        while ticks_diff(deadline, ticks_ms()) > 0:
+            _, incoming = manager.get_message(0)
+            if isinstance(incoming, (bytes, bytearray)):
+                incoming = incoming.decode()
+
+            if incoming and incoming.startswith(ACK):
+                acknowledgement = incoming[len(ACK):].split(":", 1)
+                if (
+                    len(acknowledgement) == 2
+                    and acknowledgement[0] == message_id
+                    and acknowledgement[1] == guard_mac
+                ):
+                    return True
+            elif incoming:
+                defer_message(incoming)
+
+            sleep_ms(10)
+
+    print("Keine Bestaetigung fuer Nachricht:", message)
+    return False
+
+
+def receive_message():
+    if pending_messages:
+        return pending_messages.pop(0)
+    _, message = manager.get_message(0)
+    return message
 
 
 def blink_search_pixel():
@@ -77,18 +144,35 @@ guard_enabled = False
 alarm_triggered = False
 eliminated = False
 connected = False
+guard_mac = None
 search_pixel_on = True
 last_blink = ticks_ms()
 set_status(RED)
 
 
 def handle_message(message):
-    global connected, guard_enabled, alarm_triggered, eliminated
+    global connected, guard_enabled, alarm_triggered, eliminated, guard_mac
 
     if isinstance(message, (bytes, bytearray)):
         message = message.decode()
 
-    if message == HELLO:
+    if message.startswith(ACK):
+        return
+
+    if message.startswith(RELIABLE):
+        parts = message[len(RELIABLE):].split(":", 1)
+        if len(parts) != 2:
+            return
+        message_id, message = parts
+        send_ack(message_id)
+        if message_id in received_message_ids:
+            return
+        received_message_ids.append(message_id)
+        if len(received_message_ids) > 16:
+            received_message_ids.pop(0)
+
+    if message == HELLO or message.startswith(HELLO + ":"):
+        guard_mac = message[len(HELLO):].lstrip(":") or guard_mac
         connected = True
         set_status(GREEN)
         manager.send_broadcast(CONNECTED + format_mac(mac))
@@ -102,21 +186,20 @@ def handle_message(message):
         last_blink = ticks_ms()
         pixels.clear_all()
         set_status(RED)
-        send_ack("RESTART")
         print("Spiel wurde neugestartet")
     elif message == GUARD_ON and connected and not eliminated:
         set_game_status(RED)
         guard_enabled = True
         alarm_triggered = False
-        send_ack("GUARD_ON")
         print("Bewegungserkennung aktiviert")
     elif message == GUARD_OFF and connected:
         set_game_status(GREEN)
         guard_enabled = False
         alarm_triggered = False
         pixels.clear_all()
-        send_ack("GUARD_OFF")
         print("Bewegungserkennung deaktiviert")
+    elif message == START:
+        print("Spiel gestartet")
     elif message.startswith(WINNER):
         winner_mac = message[len(WINNER):]
         if winner_mac == format_mac(mac):
@@ -127,7 +210,6 @@ def handle_message(message):
             buzzer.tone(523, 180, blocking=True)
             buzzer.tone(659, 180, blocking=True)
             buzzer.tone(784, 350, blocking=True)
-            send_ack("WINNER")
             print("Gewonnen!")
 
 
@@ -165,7 +247,7 @@ print("Warte auf Guard-Befehle...")
 sleep_ms(2000)
 
 while True:
-    _, message = manager.get_message(0)
+    message = receive_message()
     if isinstance(message, (bytes, bytearray)):
         message = message.decode()
     if message:
@@ -194,7 +276,7 @@ while True:
             alarm_triggered = True
         sleep_ms(100)
 
-        _, message = manager.get_message(0)
+        message = receive_message()
         if isinstance(message, (bytes, bytearray)):
             message = message.decode()
         if message:
