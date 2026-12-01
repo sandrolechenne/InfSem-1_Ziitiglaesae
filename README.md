@@ -167,48 +167,31 @@ Die Grafik dokumentiert die im Code belegten Komponenten und die vorgesehene I²
 | Alarm | Modulino Buzzer | I²C / Qwiic |
 | Beide | Controller-Kommunikation | ESP-NOW, drahtlos |
 
-Für die Nano-ESP32-I²C-Pins sind A4 (SDA) und A5 (SCL) die Standardzuordnung; die tatsächlichen Anschlüsse bzw. Adapter am Prototyp sind zu bestätigen. Die Qwiic-Module können am jeweiligen I²C-Bus verbunden werden. Servo nicht direkt aus einem GPIO speisen; geeignete Versorgung und gemeinsame Masse gemäss Bauteilen sicherstellen.
 
 ### 2. 3D-gedruckte Teile / Gehäuse
 
-Die Figur besteht konzeptionell aus Eulenkörper und drehbarem Kopf. Die tatsächliche Fertigung und die Befestigung der Spielermodule sind noch zu ergänzen. Falls Teile gedruckt oder lasergeschnitten wurden, bitte die druckbaren Dateien, bearbeitbaren Modelle und Fertigungseinstellungen unter [3d-models](3d-models/) ablegen. Ansonsten den tatsächlichen Gehäuseaufbau mit Materialien und Fotos beschreiben.
+Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf, Korpus,...) der Eule wurden 3D gedruckt. Die models sind hier abgelegt: [3d-models](3d-models/) 
 
 ### 3. Zusammenbau
 
-Vorgesehene Reihenfolge, am realen Aufbau zu bestätigen:
+1. Code auf Arduinos laden - alarm_controller/main.py für Alarm Controller, guard_controller/main.py für Guard (Eule)
+2. Eulenkörper und Kopf vorbereiten, Servo sicher befestigen und Drehbereich ohne Blockierung testen.
+3. Servosignal an A1 anschliessen und Adruino an Strom anschluessen.
+4. Modulino Buttons und Pixels am Guard über I²C verbinden.
+5. Pro Spielermodul Movement, Pixels und Buzzer mit dem jeweiligen Nano ESP32 verbinden.
+6. Die Elektronik in Eule sichern. Bewegliche Teile und Kabel so befestigen, dass keine Quetsch- oder Stolperstellen entstehen.
+7. Die Programme gemäss folgendem Abschnitt hochladen. Komponenten einzeln prüfen und anschliessend eine komplette Spielrunde testen.
 
-1. Eulenkörper und Kopf vorbereiten, Servo sicher befestigen und Drehbereich ohne Blockierung testen.
-2. Servosignal an A1 anschliessen und geeignete Versorgung gemäss tatsächlichem Servomodell bereitstellen.
-3. Modulino Buttons und Pixels am Guard über I²C verbinden.
-4. Pro Spielermodul Movement, Pixels und Buzzer mit dem jeweiligen Nano ESP32 verbinden.
-5. Die Elektronik in Figur bzw. tragbaren Gehäusen sichern. Bewegliche Teile und Kabel so befestigen, dass keine Quetsch- oder Stolperstellen entstehen.
-6. Die Programme gemäss folgendem Abschnitt hochladen. Komponenten einzeln prüfen und anschliessend eine komplette Spielrunde testen.
 
-Montagefotos unter [docs/assets/images](docs/assets/images/) ergänzen.
-
-### 4. Code auf die Mikrocontroller laden
-
-1. Repository klonen: `git clone https://github.com/sandrolechenne/InfSem-1_Ziitiglaesae.git`. Für das private Repository ist Zugriff erforderlich.
-2. VS Code öffnen und Nano ESP32 via USB anschliessen. Falls nötig passende MicroPython-Firmware installieren ([Installationsanleitung](https://docs.arduino.cc/micropython/first-steps/install-guide/)).
-3. In der MicroPython-Erweiterung die benötigten Bibliotheken installieren: `modulino`, `micropython_utilities` und auf dem Guard zusätzlich `servo`. Bei nicht auffindbaren Paketen die tatsächlich verwendete Quelle aus der Entwicklungsumgebung übernehmen.
-4. Auf den Guard den Inhalt von [Code/guard_controller/main.py](Code/guard_controller/main.py) als `main.py` im Wurzelverzeichnis des Boards speichern.
-5. Auf jeden Alarm-Controller den Inhalt von [Code/alarm_controller/main.py](Code/alarm_controller/main.py) ebenfalls als `main.py` speichern. Alle Alarm-Controller verwenden dasselbe Programm.
-6. Alarm-Controller und Guard einschalten bzw. neu starten. Eine manuelle MAC-Konfiguration ist nicht nötig: Der Guard sendet HELLO als Broadcast; die Controller registrieren sich mit ihrer MAC-Adresse.
-7. Auf dem Guard die Anzahl gelber Pixel prüfen, Button A drücken und eine Runde testen. Mit C zurücksetzen.
-
-Die Installationsanleitung wurde aus den vorhandenen Imports und Programmabläufen abgeleitet. Ein Test auf frisch eingerichteten Boards steht noch aus.
-
-### 5. Konfiguration
+### 4. Konfiguration
 
 | Einstellung | Datei | Wert | Bedeutung |
 |---|---|---|---|
 | `SERVO_PIN` | Guard | A1 | PWM-Signal |
-| PWM-Frequenz | Guard | 50 Hz | Servoansteuerung |
-| `Servo(pwm, 1600, 8250)` | Guard | 1600 / 8250 | Aktuelle Bibliotheksparameter; nicht ohne Kalibrierung ändern |
-| `servo.goto()` | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endpositionen |
-| Drehübergang | Guard | 2000 ms | Wartezeit an Zwischenposition |
-| Stopp-Phase | Guard | 5000 ms | Zeit bis zum nächsten Umschalten |
-| Zufallsintervall | Guard | 5–15 s | Bewegungsintervall, Timer um 2000 ms verkürzt für Drehübergang |
+| `servo.goto()` | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endposition |
+| Drehübergang | Guard | 2000 ms | Wartezeit an Zwischenposition bei Kopfdrehung |
+| Stopp-Phase | Guard | 5000 ms | Zeit bis sich die Eule wieder umdreht |
+| Zufallsintervall | Guard | 5–15 s | Zeit für Bewegungen (Eule ist 5-15 s umgedreht) |
 | `MOVEMENT_THRESHOLD` | Alarm | 0.20 | Schwelle für Beschleunigungsänderung |
 | Messpause | Alarm | 100 ms | Pause zwischen Messungen; Laufzeit kann durch Kommunikation abweichen |
 | `ACK_TIMEOUT_MS` | Beide | 120 ms | Wartefenster auf Bestätigung je Versuch |
@@ -284,33 +267,6 @@ sequenceDiagram
     Note over G: Aktive Controller auswerten
 ```
 
-### Offene Punkte für den finalen Test
-
-Die folgenden Punkte ergeben sich aus der statischen Codeanalyse und sind keine behaupteten Testergebnisse:
-
-- **Gewinnregel:** Zielerreichung und letzte verbleibende Person unterscheiden sich; endgültige Regel festlegen. Auch den Fall testen, dass alle bzw. nur eine Person registriert sind.
-- **LED-Anzeige:** GUARD:OFF ruft im Alarm `pixels.clear_all()` nach `set_game_status(GREEN)` auf. Ob das rote Ausscheidensfeedback dauerhaft sichtbar bleibt, muss geprüft werden. Der logische Status `eliminated` bleibt gesetzt.
-- **Kommunikation:** `send_reliable()` meldet fehlende Bestätigungen, der Guard wertet den Rückgabewert bei Phasenwechseln jedoch nicht aus. Gleichzeitige Alarme, Reichweite, verlorene Nachrichten und Phasensynchronisation gezielt testen.
-- **Reset:** `handle_message()` setzt `search_pixel_on` und `last_blink` ohne deren globale Deklaration; Blinkzustand nach RESTART prüfen.
-- **Fairness:** Drehübergang und Freigabezeit, Sensorposition, kleine unabsichtliche Bewegungen und unterschiedliche Bewegungsmuster überprüfen.
-
-Ein konkreter Prüfplan befindet sich in [docs/TESTPLAN.md](docs/TESTPLAN.md).
-
 ---
 
-## Quellen und Lizenz (Credits & License)
 
-- [Sebastian Romero – Physical Computing Documentation Template](https://github.com/sebromero/physical-computing-docs): Aufbau der Dokumentation.
-- [Arduino – Modulino MicroPython](https://github.com/arduino/arduino-modulino-mpy): Bibliothek für die Modulino-Komponenten.
-- [MicroPython](https://micropython.org/): Firmware und Standardmodule.
-- Spielmechanische Inspiration: klassisches Kinderspiel Ziitigläsä / Red Light, Green Light und die Darstellung in Squid Game.
-
-Quellen für die verwendeten Servo- und ESP-NOW-Hilfsbibliotheken sowie gegebenenfalls fremde Modelle noch ergänzen. Eine Projektlizenz wurde nicht festgelegt; die jeweiligen Lizenzen fremder Komponenten sind zu beachten.
-
----
-
-## Feedback und Fragen (Feedback and Questions)
-
-Fragen, Anregungen und Fehlerberichte können über [GitHub Issues](https://github.com/sandrolechenne/InfSem-1_Ziitiglaesae/issues) eingereicht werden, sofern Zugriff besteht.
-
-Vor Abgabe bitte die [Abgabe-Checkliste](SUBMISSION_CHECKLIST.md) abarbeiten.
