@@ -22,6 +22,7 @@ ACK = "GUARD:ACK:"
 RELIABLE = "GUARD:MSG:"
 ACK_TIMEOUT_MS = 120
 MAX_ATTEMPTS = 5
+PIXEL_COUNT = 8
 
 
 manager = ESPNowManager()
@@ -193,6 +194,23 @@ connected_macs = set()
 active_macs = set()
 button_a_pressed = False
 button_c_pressed = False
+
+
+def update_controller_pixels():
+    controller_count = len(connected_macs)
+    available_pixels = PIXEL_COUNT - 1
+
+    for pixel_index in range(1, PIXEL_COUNT):
+        pixels.set_color(pixel_index, OFF)
+
+    for offset in range(min(controller_count, available_pixels)):
+        pixels.set_color(PIXEL_COUNT - 1 - offset, YELLOW)
+
+    pixels.show()
+    if controller_count > available_pixels:
+        print("Warnung: Nicht alle verbundenen Controller passen auf die LEDs")
+
+
 servo.goto(0)
 set_status(RED)
 print("Druecke Button A zum Starten")
@@ -235,8 +253,11 @@ while not game_started:
     if message and message.startswith(CONNECTED):
         controller_mac = message[len(CONNECTED):]
         if controller_mac:
+            is_new_controller = controller_mac not in connected_macs
             connected_macs.add(controller_mac)
             active_macs.add(controller_mac)
+            if is_new_controller:
+                update_controller_pixels()
         set_status(GREEN)
         print("Alarm-Controller verbunden:", controller_mac)
 
@@ -269,8 +290,11 @@ while True:
         if message and message.startswith(CONNECTED):
             controller_mac = message[len(CONNECTED):]
             if controller_mac:
+                is_new_controller = controller_mac not in connected_macs
                 connected_macs.add(controller_mac)
                 active_macs.add(controller_mac)
+                if is_new_controller:
+                    update_controller_pixels()
             set_status(GREEN)
             print("Alarm-Controller verbunden:", controller_mac)
 
