@@ -1,7 +1,7 @@
-Anzahl	Komponente	Einsatz
-1 + 1x pro Alarm Controller	Arduino Nano ESP32	Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen
-1	Servomotor	Drehbarer Eulenkopf; exaktes Modell offen
-1	Arduino Modulino Buttons	Start (A), Reset (C) am Guard
+Anzahl;Komponente;Einsatz;
+1 + 1x pro Alarm Controller;Arduino Nano ESP32;Ein Guard, x Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen;
+1	Servomotor;Drehbarer Eulenkopf;
+1	Arduino Modulino Buttons;Start (A), Reset (C) am Guard
 1 + 1x pro Alarm Controller	Arduino Modulino Pixels	Status, Controlleranzahl, Alarm und Gewinner
 1x pro Alarm Controller	Arduino Modulino Movement	Bewegungserkennung
 1x pro Alarm Controller	Arduino Modulino Buzzer	Alarmton und Gewinnmelodie
