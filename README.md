@@ -121,16 +121,16 @@ Für eine Runde mit n Spielenden:
 | 1x pro Alarm Controller | Arduino Modulino Movement | Bewegungserkennung |
 | 1x pro Alarm Controller | Arduino Modulino Buzzer | Alarmton und Gewinnmelodie |
 | 1 + 1x pro Alarm Controller | Stromversorgung | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
-| 1 | Eulengehäuse mit drehbarem Kopf | Mechanische Konstruktion und leuchtende Augen; Ausführung offen |
-| n | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper; Ausführung offen |
+| 1x pro Alarm Controller | Stromversorgung | Batterie und Anschlussteil für Batterie |
+| 1 | Eulengehäuse mit drehbarem Kopf | 3D Druck |
+| n | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper |
 
 Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Kosten wird in [hardware/BOM.csv](hardware/BOM.csv) gepflegt. Ob die leuchtenden Augen über Modulino Pixels oder separate LEDs realisiert sind, ist aus dem Code allein nicht ersichtlich.
 
 ### Software
 
-- [MicroPython](https://micropython.org/download/) für Arduino Nano ESP32; tatsächlich installierte Firmware-Version noch ergänzen.
+- [MicroPython](https://micropython.org/download/) für Arduino Nano ESP32.
 - [Visual Studio Code](https://code.visualstudio.com/) mit [MicroPython for Arduino](https://github.com/ost-micropython-extension/micropython-for-arduino).
-- [Arduino MicroPython Installer](https://labs.arduino.cc/en/labs/micropython-installer), sofern Firmwareinstallation nötig.
 - Git / GitHub für Versionsverwaltung.
 
 ### Bibliotheken
@@ -138,14 +138,13 @@ Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Koste
 | Bibliothek | Guard | Alarm | Zweck / Quelle |
 |---|---|---|---|
 | `modulino` | Ja | Ja | Buttons, Pixels, Movement, Buzzer; [Arduino Modulino MicroPython](https://github.com/arduino/arduino-modulino-mpy) |
-| `micropython_utilities` | Ja | Ja | `ESPNowManager` für drahtlose Kommunikation; genaue Paketquelle/Version noch nachtragen |
-| `servo` | Ja | Nein | `Servo` zur Positionssteuerung; genaue Paketquelle/Version noch nachtragen |
+| `micropython_utilities` | Ja | Ja | `ESPNowManager` für drahtlose Kommunikation |
+| `servo` | Ja | Nein | `Servo` zur Positionssteuerung des Servos; |
 | `machine` | Ja | Nein | Pin und PWM; MicroPython-Bestandteil |
 | `random` | Ja | Nein | Zufallsintervall; MicroPython-Bestandteil |
 | `math` | Nein | Ja | Quadratwurzel für Bewegungsstärke; MicroPython-Bestandteil |
 | `time` | Ja | Ja | Timing, Wartezeiten und Zeitdifferenzen; MicroPython-Bestandteil |
 
-Die tatsächlich verwendeten Versionen der externen Bibliotheken sind nicht im Repository festgeschrieben. Für einen reproduzierbaren Nachbau bitte die Installationsquellen und Versionen ergänzen.
 
 ---
 
