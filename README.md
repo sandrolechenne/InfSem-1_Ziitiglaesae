@@ -114,13 +114,12 @@ Für eine Runde mit n Spielenden:
 
 | Anzahl | Komponente | Einsatz |
 |---|---|---|
-| 1 + n | Arduino Nano ESP32 | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen |
+| 1 + 1x pro Alarm Controller | Arduino Nano ESP32 | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen |
 | 1 | Servomotor | Drehbarer Eulenkopf; exaktes Modell offen |
 | 1 | Arduino Modulino Buttons | Start (A), Reset (C) am Guard |
-| 1 + n | Arduino Modulino Pixels | Status, Controlleranzahl, Alarm und Gewinner |
-| n | Arduino Modulino Movement | Bewegungserkennung |
-| n | Arduino Modulino Buzzer | Alarmton und Gewinnmelodie |
-| Nach Bedarf | Qwiic-/I²C-Kabel, Servo-Anschlusskabel | Verbindungen; genaue Anzahl offen |
+| 1 + 1x pro Alarm Controller | Arduino Modulino Pixels | Status, Controlleranzahl, Alarm und Gewinner |
+| 1x pro Alarm Controller | Arduino Modulino Movement | Bewegungserkennung |
+| 1x pro Alarm Controller | Arduino Modulino Buzzer | Alarmton und Gewinnmelodie |
 | 1 + n | Stromversorgung | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
 | 1 | Eulengehäuse mit drehbarem Kopf | Mechanische Konstruktion und leuchtende Augen; Ausführung offen |
 | n | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper; Ausführung offen |
