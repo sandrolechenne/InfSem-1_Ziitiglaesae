@@ -58,14 +58,14 @@
 | Nr. | Aktion / Ereignis | Sensor / Komponente | Systemreaktion |
 |---|---|---|---|
 | 1 | Geräte einschalten | ESP-NOW, Modulino Pixels | Verbindungsaufbau; erster Pixel blinkt rot |
-| 2 | Alarm-Controller meldet sich an | ESP-NOW, Guard Pixels | Registrierung anhand MAC; gelber Zählpixel am Guard; grüner Status beim HELLO |
-| 3 | Button A drücken | Modulino Buttons, Index 0 | Start bei mindestens einem registrierten Controller |
-| 4 | Zeitintervall endet | Servo, PWM an A1 | Kopf dreht sich über Zwischenposition; Guard sendet neuen Phasenstatus |
+| 2 | Alarm-Controller meldet sich an | ESP-NOW, Guard Controller Pixels | Registrierung anhand MAC; gelber Zählpixel am Guard; grüner Status beim HELLO |
+| 3 | Button A drücken | Modulino Buttons, Button A | Start bei mindestens einem registrierten Controller |
+| 4 | Zeitintervall endet | Servo | Kopf dreht sich über Zwischenposition; Guard sendet neuen Phasenstatus |
 | 5 | Bewegung bei GUARD:OFF | Modulino Movement | Keine aktive Bewegungserkennung; kein Alarm |
 | 6 | Stillstehen bei GUARD:ON | Modulino Movement | Kein Alarm unterhalb bzw. auf dem Schwellenwert |
 | 7 | Bewegung oberhalb der Schwelle bei GUARD:ON | Movement, Pixels, Buzzer | Rote LEDs, Alarmton (440 Hz, 500 ms), TRIGGERED-Meldung |
-| 8 | Eine aktive Person bleibt nach Alarm übrig | Guard-Logik, Pixels, Buzzer | Runde endet; gelbe LEDs am Guard und Gewinner; Melodie 523/659/784 Hz |
-| 9 | Button C drücken | Modulino Buttons, Index 2 | Reset, neue Lobby, Servo in Ausgangsposition |
+| 8 | Eine aktive Person bleibt nach Alarm übrig | Pixels, Buzzer | Runde endet; gelbe LEDs am Guard und Gewinner; Melodie 523/659/784 Hz |
+| 9 | Button C drücken | Modulino Buttons, Button C | Reset, neue Lobby, Servo in Ausgangsposition |
 
 ### Zustandsdiagramm
 
