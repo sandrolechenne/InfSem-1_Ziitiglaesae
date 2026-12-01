@@ -3,10 +3,8 @@
 «Ziitigläsä» ist eine moderne Interpretation eines klassischen Geschicklichkeitsspiels, welches analogen Spielspass mit digitaler Technologie kombiniert, indem eine automatisierte Spielfigur und Bewegungssensoren den Spielablauf steuern, sodass ein spannendes Gruppenspiel für drinnen und draussen entsteht.
 
 **Projekt:** Physical Computing, OST – Digital Design, Herbstsemester 2026  
-**Team:** Vollständige Namen der Projektgruppe vor Abgabe ergänzen.  
+**Team:** Dariia Lysenko, Livia Lehmann, Sandro Lechenne 
 **Projektmedien:** Foto des fertigen Prototyps und Demo-Video (30–90 Sekunden) noch ergänzen; Ablage unter [docs/assets](docs/assets/).
-
-> Dokumentationsstand: 1. Dezember 2026, basierend auf dem [Code-Stand 751ac18](https://github.com/sandrolechenne/InfSem-1_Ziitiglaesae/commit/751ac18f07d28f221b6140bbece9659d7118803a). Die Software wurde anhand des Quellcodes beschrieben, nicht auf den physischen Geräten ausgeführt. Nicht belegte mechanische und elektrische Details sind entsprechend gekennzeichnet.
 
 ---
 
