@@ -1,0 +1,11 @@
+# Lokale Zugangsdaten
+secrets.py
+.env
+.env.*
+!.env.example
+
+# Python / lokale Entwicklungsdateien
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph G[Guard]
+    G1[Nano ESP32] -->|A1 PWM 50 Hz| S[Servo]
+    G1 ---|I2C / Qwiic| GB[Modulino Buttons]
+    G1 ---|I2C / Qwiic| GP[Modulino Pixels]
+  end
+  subgraph A[Alarm pro Person]
+    A1[Nano ESP32] ---|I2C / Qwiic| AM[Modulino Movement]
+    A1 ---|I2C / Qwiic| AP[Modulino Pixels]
+    A1 ---|I2C / Qwiic| AB[Modulino Buzzer]
+  end
+  G1 <-. ESP-NOW .-> A1

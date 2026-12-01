@@ -1,0 +1,12 @@
+Qty,Component,Model / Part number,Supplier,Link,Unit price (CHF),Notes
+1 + n,Mikrocontroller,Arduino Nano ESP32,Arduino,https://store.arduino.cc/products/nano-esp32,,Boardtyp laut VS-Code-Konfiguration; 1 Guard und n Alarm
+1,Servomotor,Offen,,,,Signal A1; genaue Versorgung und Modell bestätigen
+1,Tasten,Arduino Modulino Buttons,Arduino,,,Guard Start A / Reset C
+1 + n,RGB-LEDs,Arduino Modulino Pixels,Arduino,,,Guard und jeder Alarm
+n,Bewegungssensor,Arduino Modulino Movement,Arduino,,,Pro Alarm
+n,Buzzer,Arduino Modulino Buzzer,Arduino,,,Pro Alarm
+Nach Bedarf,Qwiic-/I2C-Kabel,Offen,,,,Mengen und Adapter bestätigen
+Nach Bedarf,Servo-Anschlusskabel,Offen,,,,Versorgung und Masse prüfen
+1 + n,Stromversorgung,Offen,,,,Reale Ausführung und Leistung ergänzen
+1,Eulenfigur,Offen,,,,Material und Fertigung ergänzen; Augen-LED-Ausführung klären
+n,Sensorbefestigung / Gehäuse,Offen,,,,Ausführung ergänzen
