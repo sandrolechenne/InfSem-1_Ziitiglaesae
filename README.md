@@ -123,7 +123,7 @@ Für eine Runde mit n Spielenden:
 | 1 + 1x pro Alarm Controller | Stromversorgung | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
 | 1x pro Alarm Controller | Stromversorgung | Batterie und Anschlussteil für Batterie |
 | 1 | Eulengehäuse mit drehbarem Kopf | 3D Druck |
-| n | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper |
+| 1x pro Alarm Controller | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper |
 
 Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Kosten wird in [hardware/BOM.csv](hardware/BOM.csv) gepflegt. Ob die leuchtenden Augen über Modulino Pixels oder separate LEDs realisiert sind, ist aus dem Code allein nicht ersichtlich.
 
