@@ -72,8 +72,8 @@
 ```mermaid
 stateDiagram-v2
     [*] --> Lobby
-    Lobby --> Uebergang: A gedrückt / Controller registriert
-    Uebergang --> Stopp: Servo 1024 / GUARD ON
+    Lobby --> Übergang: A gedrückt / Controller registriert
+    Übergang --> Stopp: Servo 1024 / GUARD ON
     Stopp --> Bewegung: nach 5 s und Drehübergang / GUARD OFF
     Bewegung --> Stopp: Zufallsintervall und Drehübergang / GUARD ON
     Stopp --> Gewinner: Alarm / genau 1 aktiver Controller
