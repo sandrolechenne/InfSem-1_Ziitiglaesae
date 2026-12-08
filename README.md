@@ -3,7 +3,7 @@
 «Ziitigläsä» ist eine moderne Interpretation eines klassischen Geschicklichkeitsspiels, welches analogen Spielspass mit digitaler Technologie kombiniert, indem eine automatisierte Spielfigur und Bewegungssensoren den Spielablauf steuern, sodass ein spannendes Gruppenspiel für drinnen und draussen entsteht.
 
 **Projekt:** Physical Computing, OST – Digital Design, Herbstsemester 2026  
-**Team:** Dariia Lysenko, Livia Lehmann, Sandro Lechenne 
+**Team:** Dariia Lysenko, Livia Lehmann, Sandro Lechenne
 **Projektmedien:** Foto des fertigen Prototyps und Demo-Video (30–90 Sekunden) noch ergänzen; Ablage unter [docs/assets](docs/assets/).
 
 ---
@@ -55,17 +55,17 @@
 
 ## Zentrale Interaktionen (Key Interactions)
 
-| Nr. | Aktion / Ereignis | Sensor / Komponente | Systemreaktion |
-|---|---|---|---|
-| 1 | Geräte einschalten | ESP-NOW, Modulino Pixels | Verbindungsaufbau; erster Pixel blinkt rot |
-| 2 | Alarm-Controller meldet sich an | ESP-NOW, Guard Controller Pixels | Registrierung anhand MAC; gelber Zählpixel am Guard; grüner Status beim HELLO |
-| 3 | Button A drücken | Modulino Buttons, Button A | Start bei mindestens einem registrierten Controller |
-| 4 | Zeitintervall endet | Servo | Kopf dreht sich über Zwischenposition; Guard sendet neuen Phasenstatus |
-| 5 | Bewegung bei GUARD:OFF | Modulino Movement | Keine aktive Bewegungserkennung; kein Alarm |
-| 6 | Stillstehen bei GUARD:ON | Modulino Movement | Kein Alarm unterhalb bzw. auf dem Schwellenwert |
-| 7 | Bewegung oberhalb der Schwelle bei GUARD:ON | Movement, Pixels, Buzzer | Rote LEDs, Alarmton (440 Hz, 500 ms), TRIGGERED-Meldung |
-| 8 | Eine aktive Person bleibt nach Alarm übrig | Pixels, Buzzer | Runde endet; gelbe LEDs am Guard und Gewinner; Melodie 523/659/784 Hz |
-| 9 | Button C drücken | Modulino Buttons, Button C | Reset, neue Lobby, Servo in Ausgangsposition |
+| Nr. | Aktion / Ereignis                           | Sensor / Komponente              | Systemreaktion                                                                |
+| --- | ------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------- |
+| 1   | Geräte einschalten                          | ESP-NOW, Modulino Pixels         | Verbindungsaufbau; erster Pixel blinkt rot                                    |
+| 2   | Alarm-Controller meldet sich an             | ESP-NOW, Guard Controller Pixels | Registrierung anhand MAC; gelber Zählpixel am Guard; grüner Status beim HELLO |
+| 3   | Button A drücken                            | Modulino Buttons, Button A       | Start bei mindestens einem registrierten Controller                           |
+| 4   | Zeitintervall endet                         | Servo                            | Kopf dreht sich über Zwischenposition; Guard sendet neuen Phasenstatus        |
+| 5   | Bewegung bei GUARD:OFF                      | Modulino Movement                | Keine aktive Bewegungserkennung; kein Alarm                                   |
+| 6   | Stillstehen bei GUARD:ON                    | Modulino Movement                | Kein Alarm unterhalb bzw. auf dem Schwellenwert                               |
+| 7   | Bewegung oberhalb der Schwelle bei GUARD:ON | Movement, Pixels, Buzzer         | Rote LEDs, Alarmton (440 Hz, 500 ms), TRIGGERED-Meldung                       |
+| 8   | Eine aktive Person bleibt nach Alarm übrig  | Pixels, Buzzer                   | Runde endet; gelbe LEDs am Guard und Gewinner; Melodie 523/659/784 Hz         |
+| 9   | Button C drücken                            | Modulino Buttons, Button C       | Reset, neue Lobby, Servo in Ausgangsposition                                  |
 
 ### Zustandsdiagramm
 
@@ -112,18 +112,18 @@ stateDiagram-v2
 
 Für eine Runde mit n Spielenden:
 
-| Anzahl | Komponente | Einsatz |
-|---|---|---|
-| 1 + 1x pro Alarm Controller | Arduino Nano ESP32 | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen |
-| 1 | Servomotor | Drehbarer Eulenkopf; exaktes Modell offen |
-| 1 | Arduino Modulino Buttons | Start (A), Reset (C) am Guard |
-| 1 + 1x pro Alarm Controller | Arduino Modulino Pixels | Status, Controlleranzahl, Alarm und Gewinner |
-| 1x pro Alarm Controller | Arduino Modulino Movement | Bewegungserkennung |
-| 1x pro Alarm Controller | Arduino Modulino Buzzer | Alarmton und Gewinnmelodie |
-| 1 + 1x pro Alarm Controller | Stromversorgung | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
-| 1x pro Alarm Controller | Stromversorgung | Batterie und Anschlussteil für Batterie |
-| 1 | Eulengehäuse mit drehbarem Kopf | 3D Druck |
-| 1x pro Alarm Controller | Sensorbefestigung / Gehäuse | Sicheres Tragen am Körper |
+| Anzahl                      | Komponente                      | Einsatz                                                                  |
+| --------------------------- | ------------------------------- | ------------------------------------------------------------------------ |
+| 1 + 1x pro Alarm Controller | Arduino Nano ESP32              | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen  |
+| 1                           | Servomotor                      | Drehbarer Eulenkopf; exaktes Modell offen                                |
+| 1                           | Arduino Modulino Buttons        | Start (A), Reset (C) am Guard                                            |
+| 1 + 1x pro Alarm Controller | Arduino Modulino Pixels         | Status, Controlleranzahl, Alarm und Gewinner                             |
+| 1x pro Alarm Controller     | Arduino Modulino Movement       | Bewegungserkennung                                                       |
+| 1x pro Alarm Controller     | Arduino Modulino Buzzer         | Alarmton und Gewinnmelodie                                               |
+| 1 + 1x pro Alarm Controller | Stromversorgung                 | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
+| 1x pro Alarm Controller     | Stromversorgung                 | Batterie und Anschlussteil für Batterie                                  |
+| 1                           | Eulengehäuse mit drehbarem Kopf | 3D Druck                                                                 |
+| 1x pro Alarm Controller     | Sensorbefestigung / Gehäuse     | Sicheres Tragen am Körper                                                |
 
 Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Kosten wird in [hardware/BOM.csv](hardware/BOM.csv) gepflegt. Ob die leuchtenden Augen über Modulino Pixels oder separate LEDs realisiert sind, ist aus dem Code allein nicht ersichtlich.
 
@@ -135,16 +135,15 @@ Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Koste
 
 ### Bibliotheken
 
-| Bibliothek | Guard | Alarm | Zweck / Quelle |
-|---|---|---|---|
-| `modulino` | Ja | Ja | Buttons, Pixels, Movement, Buzzer; [Arduino Modulino MicroPython](https://github.com/arduino/arduino-modulino-mpy) |
-| `micropython_utilities` | Ja | Ja | `ESPNowManager` für drahtlose Kommunikation |
-| `servo` | Ja | Nein | `Servo` zur Positionssteuerung des Servos; |
-| `machine` | Ja | Nein | Pin und PWM; MicroPython-Bestandteil |
-| `random` | Ja | Nein | Zufallsintervall; MicroPython-Bestandteil |
-| `math` | Nein | Ja | Quadratwurzel für Bewegungsstärke; MicroPython-Bestandteil |
-| `time` | Ja | Ja | Timing, Wartezeiten und Zeitdifferenzen; MicroPython-Bestandteil |
-
+| Bibliothek              | Guard | Alarm | Zweck / Quelle                                                                                                     |
+| ----------------------- | ----- | ----- | ------------------------------------------------------------------------------------------------------------------ |
+| `modulino`              | Ja    | Ja    | Buttons, Pixels, Movement, Buzzer; [Arduino Modulino MicroPython](https://github.com/arduino/arduino-modulino-mpy) |
+| `micropython_utilities` | Ja    | Ja    | `ESPNowManager` für drahtlose Kommunikation                                                                        |
+| `servo`                 | Ja    | Nein  | `Servo` zur Positionssteuerung des Servos;                                                                         |
+| `machine`               | Ja    | Nein  | Pin und PWM; MicroPython-Bestandteil                                                                               |
+| `random`                | Ja    | Nein  | Zufallsintervall; MicroPython-Bestandteil                                                                          |
+| `math`                  | Nein  | Ja    | Quadratwurzel für Bewegungsstärke; MicroPython-Bestandteil                                                         |
+| `time`                  | Ja    | Ja    | Timing, Wartezeiten und Zeitdifferenzen; MicroPython-Bestandteil                                                   |
 
 ---
 
@@ -156,21 +155,20 @@ Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Koste
 
 Die Grafik dokumentiert die im Code belegten Komponenten und die vorgesehene I²C-Topologie. Sie ist **kein verifizierter elektrischer Schaltplan**: Servoversorgung, Masse, Kabelbelegung und mechanische Befestigung müssen mit dem realen Aufbau abgeglichen werden. Bearbeitbare Diagrammquelle: [wiring-overview.mmd](hardware/wiring/wiring-overview.mmd).
 
-| Einheit | Komponente | Anschluss |
-|---|---|---|
-| Guard | Servo-Signal | A1, PWM 50 Hz |
-| Guard | Servo VCC / GND | Versorgung gemäss Servomodell; gemeinsame Signalmasse prüfen |
-| Guard | Modulino Buttons | I²C / Qwiic |
-| Guard | Modulino Pixels | I²C / Qwiic |
-| Alarm | Modulino Movement | I²C / Qwiic |
-| Alarm | Modulino Pixels | I²C / Qwiic |
-| Alarm | Modulino Buzzer | I²C / Qwiic |
-| Beide | Controller-Kommunikation | ESP-NOW, drahtlos |
-
+| Einheit | Komponente               | Anschluss                                                    |
+| ------- | ------------------------ | ------------------------------------------------------------ |
+| Guard   | Servo-Signal             | A1, PWM 50 Hz                                                |
+| Guard   | Servo VCC / GND          | Versorgung gemäss Servomodell; gemeinsame Signalmasse prüfen |
+| Guard   | Modulino Buttons         | I²C                                                          |
+| Guard   | Modulino Pixels          | I²C                                                          |
+| Alarm   | Modulino Movement        | I²C                                                          |
+| Alarm   | Modulino Pixels          | I²C                                                          |
+| Alarm   | Modulino Buzzer          | I²C                                                          |
+| Beide   | Controller-Kommunikation | ESP-NOW, drahtlos                                            |
 
 ### 2. 3D-gedruckte Teile / Gehäuse
 
-Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf, Korpus,...) der Eule wurden 3D gedruckt. Die models sind hier abgelegt: [3d-models](3d-models/) 
+Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf, Korpus,...) der Eule wurden 3D gedruckt. Die models sind hier abgelegt: [3d-models](3d-models/)
 
 ### 3. Zusammenbau
 
@@ -182,21 +180,20 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 6. Die Elektronik in Eule sichern. Bewegliche Teile und Kabel so befestigen, dass keine Quetsch- oder Stolperstellen entstehen.
 7. Die Programme gemäss folgendem Abschnitt hochladen. Komponenten einzeln prüfen und anschliessend eine komplette Spielrunde testen.
 
-
 ### 4. Konfiguration
 
-| Einstellung | Datei | Wert | Bedeutung |
-|---|---|---|---|
-| `SERVO_PIN` | Guard | A1 | PWM-Signal |
-| `servo.goto()` | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endposition |
-| Drehübergang | Guard | 2000 ms | Wartezeit an Zwischenposition bei Kopfdrehung |
-| Stopp-Phase | Guard | 5000 ms | Zeit bis sich die Eule wieder umdreht |
-| Zufallsintervall | Guard | 5–15 s | Zeit für Bewegungen (Eule ist 5-15 s umgedreht) |
-| `MOVEMENT_THRESHOLD` | Alarm | 0.20 | Schwelle für Beschleunigungsänderung |
-| Messpause | Alarm | 100 ms | Pause zwischen Messungen; Laufzeit kann durch Kommunikation abweichen |
-| `ACK_TIMEOUT_MS` | Beide | 120 ms | Wartefenster auf Bestätigung je Versuch |
-| `MAX_ATTEMPTS` | Beide | 5 | Maximale Sendeversuche |
-| `PIXEL_COUNT` | Guard | 8 | 1 Statuspixel und bis zu 7 Zählpixel |
+| Einstellung          | Datei | Wert         | Bedeutung                                                             |
+| -------------------- | ----- | ------------ | --------------------------------------------------------------------- |
+| `SERVO_PIN`          | Guard | A1           | PWM-Signal                                                            |
+| `servo.goto()`       | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endposition                                  |
+| Drehübergang         | Guard | 2000 ms      | Wartezeit an Zwischenposition bei Kopfdrehung                         |
+| Stopp-Phase          | Guard | 5000 ms      | Zeit bis sich die Eule wieder umdreht                                 |
+| Zufallsintervall     | Guard | 5–15 s       | Zeit für Bewegungen (Eule ist 5-15 s umgedreht)                       |
+| `MOVEMENT_THRESHOLD` | Alarm | 0.20         | Schwelle für Beschleunigungsänderung                                  |
+| Messpause            | Alarm | 100 ms       | Pause zwischen Messungen; Laufzeit kann durch Kommunikation abweichen |
+| `ACK_TIMEOUT_MS`     | Beide | 120 ms       | Wartefenster auf Bestätigung je Versuch                               |
+| `MAX_ATTEMPTS`       | Beide | 5            | Maximale Sendeversuche                                                |
+| `PIXEL_COUNT`        | Guard | 8            | 1 Statuspixel und bis zu 7 Zählpixel                                  |
 
 ---
 
@@ -239,17 +236,17 @@ Liegt der Wert über 0.20 und ist der Controller noch aktiv, wird der Alarm ausg
 
 Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten. Es ist keine manuelle Eingabe einzelner MAC-Adressen vorgesehen.
 
-| Nachricht | Sender → Empfänger | Bedeutung |
-|---|---|---|
-| GUARD:HELLO:<MAC> | Guard → Alarm | Guard bekannt machen |
-| GUARD:CONNECTED:<MAC> | Alarm → Guard | Controller registrieren |
-| GUARD:START | Guard → Alarm | Spielstart |
-| GUARD:ON / OFF | Guard → Alarm | Überwachung aktivieren / deaktivieren |
-| GUARD:TRIGGERED:<MAC> | Alarm → Guard | Ausscheiden melden |
-| GUARD:WINNER:<MAC> | Guard → Alarm | Gewinner identifizieren |
-| GUARD:RESTART | Guard → Alarm | Zurück in Lobby |
-| GUARD:MSG:<ID>:<Nutzlast> | Beide | Rahmen für bestätigte Übertragung |
-| GUARD:ACK:<ID>:<MAC> | Beide | Empfang bestätigen |
+| Nachricht                 | Sender → Empfänger | Bedeutung                             |
+| ------------------------- | ------------------ | ------------------------------------- |
+| GUARD:HELLO:<MAC>         | Guard → Alarm      | Guard bekannt machen                  |
+| GUARD:CONNECTED:<MAC>     | Alarm → Guard      | Controller registrieren               |
+| GUARD:START               | Guard → Alarm      | Spielstart                            |
+| GUARD:ON / OFF            | Guard → Alarm      | Überwachung aktivieren / deaktivieren |
+| GUARD:TRIGGERED:<MAC>     | Alarm → Guard      | Ausscheiden melden                    |
+| GUARD:WINNER:<MAC>        | Guard → Alarm      | Gewinner identifizieren               |
+| GUARD:RESTART             | Guard → Alarm      | Zurück in Lobby                       |
+| GUARD:MSG:<ID>:<Nutzlast> | Beide              | Rahmen für bestätigte Übertragung     |
+| GUARD:ACK:<ID>:<MAC>      | Beide              | Empfang bestätigen                    |
 
 `send_reliable()` erzeugt Nachrichten-IDs aus MAC und Sequenznummer, sendet die Nachricht und wartet auf Bestätigungen. Der Guard erwartet Bestätigungen der vorgesehenen Controller, der Alarm die des Guards. Bleiben Bestätigungen aus, folgen bis zu fünf Sendeversuche. Bereits verarbeitete IDs werden in einer Liste von bis zu 16 Einträgen gespeichert, um Duplikate zu erkennen. Während der Wartezeit empfangene andere Nachrichten werden für die spätere Verarbeitung zwischengespeichert.
 
@@ -268,5 +265,3 @@ sequenceDiagram
 ```
 
 ---
-
-
