@@ -15,6 +15,7 @@
 4. [Anforderungen (Requirements)](#anforderungen-requirements)
 5. [Aufbau (How to Build)](#aufbau-how-to-build)
 6. [Codeübersicht (Code Overview)](#codeübersicht-code-overview)
+7. [License](#license)
 
 ---
 
@@ -250,3 +251,10 @@ Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten.
 Während der Projektarbeit haben wir KI unterstützend eingesetzt. Dies vor allem, um die Kommunikation zwischen den Controllern robuster zu gestalten, Fehler zu beheben und den Code zu kommentieren.
 
 Auch bei der Erstellung und Strukturierung der Projektdokumentation wurde KI eingesetzt. Die generierten Inhalte wurden anschliessend von uns überarbeitet und an unser Projekt angepasst.
+
+---
+
+## License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for more information.
