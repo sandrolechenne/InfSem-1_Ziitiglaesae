@@ -100,9 +100,9 @@ stateDiagram-v2
     Gewinner --> Suche: RESTART
 ```
 
-**Designentscheidungen:** Die Eule als körperliche Spielleiterin und die Kopfrotation bilden die Spielregel unmittelbar ab. Die zufälligen Zeitabstände erzeugen Spannung. Die Sensorik ist pro Person dezentral, damit ein Regelverstoss individuell zugeordnet wird. Licht und Ton kombinieren zwei Rückmeldekanäle. Die gelben Zählpixel am Guard helfen vor dem Start zu erkennen, ob alle Controller registriert sind.
+**Designentscheidungen:** Die Eule als körperliche Spielleiterin und die Kopfrotation bilden die Spielregel unmittelbar ab. Die zufälligen Zeitabstände erzeugen Spannung. Die Sensorik ist pro Person, damit ein Regelverstoss individuell zugeordnet wird. Licht und Ton kombinieren zwei Rückmeldekanäle. Die gelben Zählpixel am Guard helfen vor dem Start zu erkennen, ob alle Controller registriert sind.
 
-**Entwicklungsprozess:** Die Erkennung wurde zunächst anhand von Änderungen der Beschleunigung erprobt. Aufgrund unzuverlässiger Controller-Kommunikation wurde eine Logik mit Nachrichten-IDs, Empfangsbestätigungen und Wiederholungen ergänzt. Der aktuelle Code zeigt zusätzlich die Anzahl registrierter Controller visuell an. Konkrete Testprotokolle und Interaktions-GIFs werden vor der Abgabe ergänzt.
+**Entwicklungsprozess:** Die Erkennung wurde zunächst anhand von Änderungen der Beschleunigung erprobt. Aufgrund unzuverlässiger Controller-Kommunikation wurde eine Logik mit Nachrichten-IDs, Empfangsbestätigungen und Wiederholungen ergänzt (dafür wurde KI zur Hilfe gezogen). Der aktuelle Code zeigt zusätzlich die Anzahl registrierter Controller visuell an.
 
 ---
 
@@ -124,8 +124,6 @@ Für eine Runde mit n Spielenden:
 | 1x pro Alarm Controller     | Stromversorgung                 | Batterie und Anschlussteil für Batterie                                  |
 | 1                           | Eulengehäuse mit drehbarem Kopf | 3D Druck                                                                 |
 | 1x pro Alarm Controller     | Sensorbefestigung / Gehäuse     | Sicheres Tragen am Körper                                                |
-
-Die genaue Hardware-Stückliste inklusive Bezugsquellen, Modellnummern und Kosten wird in [hardware/BOM.csv](hardware/BOM.csv) gepflegt. Ob die leuchtenden Augen über Modulino Pixels oder separate LEDs realisiert sind, ist aus dem Code allein nicht ersichtlich.
 
 ### Software
 
@@ -176,7 +174,7 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 2. Eulenkörper und Kopf vorbereiten, Servo sicher befestigen und Drehbereich ohne Blockierung testen.
 3. Servosignal an A1 anschliessen und Adruino an Strom anschluessen.
 4. Modulino Buttons und Pixels am Guard über I²C verbinden.
-5. Pro Spielermodul Movement, Pixels und Buzzer mit dem jeweiligen Nano ESP32 verbinden.
+5. Pro Spielermodul Movement, Pixels und Buzzer mit dem jeweiligen Arduino verbinden.
 6. Die Elektronik in Eule sichern. Bewegliche Teile und Kabel so befestigen, dass keine Quetsch- oder Stolperstellen entstehen.
 7. Die Programme gemäss folgendem Abschnitt hochladen. Komponenten einzeln prüfen und anschliessend eine komplette Spielrunde testen.
 
@@ -188,7 +186,7 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 | `servo.goto()`       | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endposition                                  |
 | Drehübergang         | Guard | 2000 ms      | Wartezeit an Zwischenposition bei Kopfdrehung                         |
 | Stopp-Phase          | Guard | 5000 ms      | Zeit bis sich die Eule wieder umdreht                                 |
-| Zufallsintervall     | Guard | 5–15 s       | Zeit für Bewegungen (Eule ist 5-15 s umgedreht)                       |
+| Zufallsintervall     | Guard | 7–10 s       | Zeit für Bewegungen (Eule ist 5-15 s umgedreht)                       |
 | `MOVEMENT_THRESHOLD` | Alarm | 0.20         | Schwelle für Beschleunigungsänderung                                  |
 | Messpause            | Alarm | 100 ms       | Pause zwischen Messungen; Laufzeit kann durch Kommunikation abweichen |
 | `ACK_TIMEOUT_MS`     | Beide | 120 ms       | Wartefenster auf Bestätigung je Versuch                               |
@@ -212,8 +210,6 @@ Code/
 - [Guard-Controller](Code/guard_controller/main.py): Lobby, Registrierung, Buttons, Servo, Phasenwechsel, Ausscheidensverwaltung, Gewinnerkennung und Reset.
 - [Alarm-Controller](Code/alarm_controller/main.py): Registrierung, Bewegungserkennung, LED- und Tonfeedback, Ausscheidensmeldung, Gewinner- und Reset-Verarbeitung.
 
-Die Kursvorlage verlangt `src/` mit einem Unterordner pro Board. Der aktuelle Code bleibt während der laufenden Entwicklung unter `Code/`, damit bestehende Upload- und Arbeitsabläufe nicht unterbrochen werden. Die einmalige Migration vor Abgabe ist unter [src/README.md](src/README.md) beschrieben.
-
 ### Programmablauf und Funktionsweise
 
 **Guard-Controller:** Startet ESP-NOW, Servo und Modulino-Komponenten. In der Lobby sendet er alle 500 ms HELLO mit eigener MAC-Adresse. Eingehende CONNECTED-Meldungen ergänzen `connected_macs` und `active_macs`. `update_controller_pixels()` visualisiert die Anzahl registrierter Controller. Button A startet das Spiel; `toggle_guard()` wechselt die Spielphase und sendet den neuen Zustand. Bei TRIGGERED wird die entsprechende MAC aus `active_macs` entfernt. Bleibt genau eine Person übrig, wird die Runde beendet. Button C startet eine neue Lobby.
@@ -234,7 +230,7 @@ Liegt der Wert über 0.20 und ist der Controller noch aktiv, wird der Alarm ausg
 
 ### Kommunikation über ESP-NOW
 
-Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten. Es ist keine manuelle Eingabe einzelner MAC-Adressen vorgesehen.
+Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten.
 
 | Nachricht                 | Sender → Empfänger | Bedeutung                             |
 | ------------------------- | ------------------ | ------------------------------------- |
@@ -248,20 +244,6 @@ Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten. Es ist keine
 | GUARD:MSG:<ID>:<Nutzlast> | Beide              | Rahmen für bestätigte Übertragung     |
 | GUARD:ACK:<ID>:<MAC>      | Beide              | Empfang bestätigen                    |
 
-`send_reliable()` erzeugt Nachrichten-IDs aus MAC und Sequenznummer, sendet die Nachricht und wartet auf Bestätigungen. Der Guard erwartet Bestätigungen der vorgesehenen Controller, der Alarm die des Guards. Bleiben Bestätigungen aus, folgen bis zu fünf Sendeversuche. Bereits verarbeitete IDs werden in einer Liste von bis zu 16 Einträgen gespeichert, um Duplikate zu erkennen. Während der Wartezeit empfangene andere Nachrichten werden für die spätere Verarbeitung zwischengespeichert.
-
-```mermaid
-sequenceDiagram
-    participant G as Guard
-    participant A as Alarm-Controller
-    G-->>A: HELLO + Guard-MAC
-    A-->>G: CONNECTED + Alarm-MAC
-    G->>A: MSG mit GUARD ON
-    A-->>G: ACK
-    Note over A: Bewegung über Schwellwert
-    A->>G: MSG mit TRIGGERED + MAC
-    G-->>A: ACK
-    Note over G: Aktive Controller auswerten
-```
+`send_reliable()` erzeugt Nachrichten-IDs aus MAC und Sequenznummer, sendet die Nachricht und wartet auf Bestätigungen. Der Guard erwartet Bestätigungen der vorgesehenen Controller, der Alarm die des Guards. Bleiben Bestätigungen aus, folgen bis zu fünf Sendeversuche.
 
 ---
