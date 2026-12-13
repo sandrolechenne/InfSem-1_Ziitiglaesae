@@ -424,7 +424,7 @@ while True:
             # Die Bewegungsphase erhaelt ein zufaelliges Intervall von 5 bis
             # 15 Sekunden; die Servo-Drehung wird auf diese Zeit angerechnet,
             # indem ihre zwei Sekunden von der Frist abgezogen werden.
-            delay_seconds = randint(5, 15)
+            delay_seconds = randint(7, 10)
             round_until = ticks_ms() + delay_seconds * 1000 - 2000
 
     sleep_ms(50)

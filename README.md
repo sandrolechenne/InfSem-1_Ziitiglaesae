@@ -4,7 +4,6 @@
 
 **Projekt:** Physical Computing, OST – Digital Design, Herbstsemester 2026  
 **Team:** Dariia Lysenko, Livia Lehmann, Sandro Lechenne
-**Projektmedien:** Foto des fertigen Prototyps und Demo-Video (30–90 Sekunden) noch ergänzen; Ablage unter [docs/assets](docs/assets/).
 
 ---
 
@@ -16,8 +15,6 @@
 4. [Anforderungen (Requirements)](#anforderungen-requirements)
 5. [Aufbau (How to Build)](#aufbau-how-to-build)
 6. [Codeübersicht (Code Overview)](#codeübersicht-code-overview)
-7. [Quellen und Lizenz (Credits & License)](#quellen-und-lizenz-credits--license)
-8. [Feedback und Fragen (Feedback and Questions)](#feedback-und-fragen-feedback-and-questions)
 
 ---
 
@@ -29,11 +26,11 @@
 
 **Inspiration:** Das klassische Spiel Ziitigläsä sowie die ähnliche Spielmechanik «Red Light, Green Light», die unter anderem durch die Serie Squid Game bekannt ist.
 
-**Zielgruppe und Kontext:** Kinder und Jugendliche, die gemeinsam auf einer freien Fläche drinnen oder draussen spielen. Die Elektronik muss vor Feuchtigkeit geschützt werden. Ein Guard-Controller steuert die Figur; pro Person wird ein Alarm-Controller benötigt. Für eine Runde mit automatischer Gewinnerkennung sind mindestens zwei Spielermodule sinnvoll. Die maximale zuverlässig getestete Anzahl ist noch festzuhalten.
+**Zielgruppe und Kontext:** Kinder und Jugendliche, die gemeinsam auf einer freien Fläche drinnen oder draussen spielen. Die Elektronik muss vor Feuchtigkeit geschützt werden. Ein Guard-Controller steuert die Figur; pro Person wird ein Alarm-Controller benötigt. Für eine Runde mit automatischer Gewinnerkennung sind mindestens zwei Spielermodule sinnvoll.
 
 **Motivation:** Wir wollen ein analoges Spiel durch Physical Computing erweitern, ohne den physischen Spielspass zu verlieren. Bewegung dient als Eingabe; eine motorisierte Figur, Licht und Ton bilden die Ausgabe. Zufällige Zeitintervalle erzeugen Spannung und die individuellen Sensoren machen Regelverstösse nachvollziehbar. Dadurch werden Bewegung, Aufmerksamkeit und Reaktionsfähigkeit gefördert.
 
-**Ziel der Spielenden:** Gemäss ursprünglicher Spielidee soll die Eule erreicht werden, ohne während einer Stopp-Phase auszuscheiden. Der aktuelle Code erkennt allerdings nicht die Distanz zur Eule, sondern erklärt die letzte verbleibende Person zum Gewinner, sobald durch einen empfangenen Alarm genau ein aktiver Controller übrig bleibt. Diese beiden Endbedingungen müssen für die definitive Spielregel noch abgeglichen werden.
+**Ziel der Spielenden:** Gemäss ursprünglicher Spielidee soll die Eule erreicht werden, ohne während einer Stopp-Phase auszuscheiden. Der aktuelle Code erkennt allerdings nicht die Distanz zur Eule, sondern erklärt die letzte verbleibende Person zum Gewinner, sobald durch einen empfangenen Alarm genau ein aktiver Controller übrig bleibt
 
 **Gestaltung der Eule:** Die Eule wurde gewählt, weil sie mit Beobachten assoziiert wird. Der drehbare Kopf und die leuchtenden Augen unterstützen die Rolle als aufmerksame Spielleiterin. Die Blickrichtung macht die Spielphase ohne Bildschirm verständlich.
 
@@ -100,9 +97,9 @@ stateDiagram-v2
     Gewinner --> Suche: RESTART
 ```
 
-**Designentscheidungen:** Die Eule als körperliche Spielleiterin und die Kopfrotation bilden die Spielregel unmittelbar ab. Die zufälligen Zeitabstände erzeugen Spannung. Die Sensorik ist pro Person, damit ein Regelverstoss individuell zugeordnet wird. Licht und Ton kombinieren zwei Rückmeldekanäle. Die gelben Zählpixel am Guard helfen vor dem Start zu erkennen, ob alle Controller registriert sind.
+**Designentscheidungen:** Anhand der Blickrichtung der Eule erkennen die Spielenden, ob sie sich bewegen dürfen. Die zufälligen Zeitabstände erzeugen Spannung. Die Sensorik ist pro Person, damit ein Regelverstoss individuell zugeordnet wird. Die Spielenden erhalten eine Rückmeldung durch Licht und Ton.. Die gelben Zählpixel am Guard helfen vor dem Start zu erkennen, ob alle Controller registriert sind.
 
-**Entwicklungsprozess:** Die Erkennung wurde zunächst anhand von Änderungen der Beschleunigung erprobt. Aufgrund unzuverlässiger Controller-Kommunikation wurde eine Logik mit Nachrichten-IDs, Empfangsbestätigungen und Wiederholungen ergänzt (dafür wurde KI zur Hilfe gezogen). Der aktuelle Code zeigt zusätzlich die Anzahl registrierter Controller visuell an.
+**Entwicklungsprozess:** Die Erkennung wurde zunächst anhand von Änderungen der Beschleunigung erprobt. Aufgrund unzuverlässiger Controller-Kommunikation wurde eine Logik mit Nachrichten-IDs, Empfangsbestätigungen und Wiederholungen ergänzt (Dabei haben wir KI zur Unterstützung eingesetzt). Der aktuelle Code zeigt zusätzlich die Anzahl registrierter Controller visuell an.
 
 ---
 
@@ -151,7 +148,7 @@ Für eine Runde mit n Spielenden:
 
 ![Vorläufiger Anschlussplan für Guard und Alarm](hardware/wiring/wiring-overview.svg)
 
-Die Grafik dokumentiert die im Code belegten Komponenten und die vorgesehene I²C-Topologie. Sie ist **kein verifizierter elektrischer Schaltplan**: Servoversorgung, Masse, Kabelbelegung und mechanische Befestigung müssen mit dem realen Aufbau abgeglichen werden. Bearbeitbare Diagrammquelle: [wiring-overview.mmd](hardware/wiring/wiring-overview.mmd).
+Die Grafik zeigt die Verbindungen zwischen den elektronischen Komponenten. Sie ist **kein verifizierter elektrischer Schaltplan**: Servoversorgung, Masse, Kabelbelegung und mechanische Befestigung müssen mit dem realen Aufbau abgeglichen werden. Bearbeitbare Diagrammquelle: [wiring-overview.mmd](hardware/wiring/wiring-overview.mmd).
 
 | Einheit | Komponente               | Anschluss                                                    |
 | ------- | ------------------------ | ------------------------------------------------------------ |
@@ -176,7 +173,7 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 4. Modulino Buttons und Pixels am Guard über I²C verbinden.
 5. Pro Spielermodul Movement, Pixels und Buzzer mit dem jeweiligen Arduino verbinden.
 6. Die Elektronik in Eule sichern. Bewegliche Teile und Kabel so befestigen, dass keine Quetsch- oder Stolperstellen entstehen.
-7. Die Programme gemäss folgendem Abschnitt hochladen. Komponenten einzeln prüfen und anschliessend eine komplette Spielrunde testen.
+7. spielen
 
 ### 4. Konfiguration
 
@@ -247,3 +244,9 @@ Die Controller verwenden `ESPNowManager` und Broadcast-Nachrichten.
 `send_reliable()` erzeugt Nachrichten-IDs aus MAC und Sequenznummer, sendet die Nachricht und wartet auf Bestätigungen. Der Guard erwartet Bestätigungen der vorgesehenen Controller, der Alarm die des Guards. Bleiben Bestätigungen aus, folgen bis zu fünf Sendeversuche.
 
 ---
+
+### Einsatz von künstlicher Intelligenz
+
+Während der Projektarbeit haben wir KI unterstützend eingesetzt. Dies vor allem, um die Kommunikation zwischen den Controllern robuster zu gestalten, Fehler zu beheben und den Code zu kommentieren.
+
+Auch bei der Erstellung und Strukturierung der Projektdokumentation wurde KI eingesetzt. Die generierten Inhalte wurden anschliessend von uns überarbeitet und an unser Projekt angepasst.
