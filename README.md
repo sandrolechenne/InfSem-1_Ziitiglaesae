@@ -109,18 +109,18 @@ stateDiagram-v2
 
 Für eine Runde mit n Spielenden:
 
-| Anzahl                      | Komponente                      | Einsatz                                                                  |
-| --------------------------- | ------------------------------- | ------------------------------------------------------------------------ |
-| 1 + 1x pro Alarm Controller | Arduino Nano ESP32              | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen  |
-| 1                           | Servomotor                      | Drehbarer Eulenkopf; exaktes Modell offen                                |
-| 1                           | Arduino Modulino Buttons        | Start (A), Reset (C) am Guard                                            |
-| 1 + 1x pro Alarm Controller | Arduino Modulino Pixels         | Status, Controlleranzahl, Alarm und Gewinner                             |
-| 1x pro Alarm Controller     | Arduino Modulino Movement       | Bewegungserkennung                                                       |
-| 1x pro Alarm Controller     | Arduino Modulino Buzzer         | Alarmton und Gewinnmelodie                                               |
-| 1 + 1x pro Alarm Controller | Stromversorgung                 | USB bzw. geeignete mobile Versorgung; Servo-Versorgung noch verifizieren |
-| 1x pro Alarm Controller     | Stromversorgung                 | Batterie und Anschlussteil für Batterie                                  |
-| 1                           | Eulengehäuse mit drehbarem Kopf | 3D Druck                                                                 |
-| 1x pro Alarm Controller     | Sensorbefestigung / Gehäuse     | Sicheres Tragen am Körper                                                |
+| Anzahl                      | Komponente                      | Einsatz                                                                 |
+| --------------------------- | ------------------------------- | ----------------------------------------------------------------------- |
+| 1 + 1x pro Alarm Controller | Arduino Nano ESP32              | Ein Guard, n Alarm-Controller; Boardtyp in VS-Code-Projekteinstellungen |
+| 1                           | Servomotor                      | Drehbarer Eulenkopf;                                                    |
+| 1                           | Arduino Modulino Buttons        | Start (A), Reset (C) am Guard                                           |
+| 1 + 1x pro Alarm Controller | Arduino Modulino Pixels         | Status, Controlleranzahl, Alarm und Gewinner                            |
+| 1x pro Alarm Controller     | Arduino Modulino Movement       | Bewegungserkennung                                                      |
+| 1x pro Alarm Controller     | Arduino Modulino Buzzer         | Alarmton und Gewinnmelodie                                              |
+| 1 + 1x pro Alarm Controller | Stromversorgung                 | USB bzw. geeignete mobile Versorgung;                                   |
+| 1x pro Alarm Controller     | Stromversorgung                 | Batterie und Anschlussteil für Batterie                                 |
+| 1                           | Eulengehäuse mit drehbarem Kopf | 3D Druck                                                                |
+| 1x pro Alarm Controller     | Sensorbefestigung / Gehäuse     | Sicheres Tragen am Körper                                               |
 
 ### Software
 
@@ -183,7 +183,7 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 | `servo.goto()`       | Guard | 0, 512, 1024 | Ausgangs-, Zwischen- und Endposition                                  |
 | Drehübergang         | Guard | 2000 ms      | Wartezeit an Zwischenposition bei Kopfdrehung                         |
 | Stopp-Phase          | Guard | 5000 ms      | Zeit bis sich die Eule wieder umdreht                                 |
-| Zufallsintervall     | Guard | 7–10 s       | Zeit für Bewegungen (Eule ist 5-15 s umgedreht)                       |
+| Zufallsintervall     | Guard | 7–10 s       | Zeit für Bewegungen (Eule ist 7-10 s umgedreht)                       |
 | `MOVEMENT_THRESHOLD` | Alarm | 0.20         | Schwelle für Beschleunigungsänderung                                  |
 | Messpause            | Alarm | 100 ms       | Pause zwischen Messungen; Laufzeit kann durch Kommunikation abweichen |
 | `ACK_TIMEOUT_MS`     | Beide | 120 ms       | Wartefenster auf Bestätigung je Versuch                               |
@@ -197,7 +197,7 @@ Die Figur besteht aus Eulenkörper und drehbarem Kopf. Verschiedene Teile (Kopf,
 Der Quellcode befindet sich derzeit in zwei getrennten Ordnern:
 
 ```text
-Code/
+src/
 ├── guard_controller/
 │   └── main.py
 └── alarm_controller/
